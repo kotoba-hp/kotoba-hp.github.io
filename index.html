@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="プロフィール・お知らせ・イラスト・各種リンクをまとめた個人ホームページです。">
+  <title>KOTOBA | Official Website</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 初回表示用ローディング画面。犬のGIFは images/dog-running.gif に配置してください。 -->
+  <div class="loading-screen" id="loadingScreen" aria-label="読み込み中">
+    <div class="loading-content">
+      <p class="loading-title">NOW LOADING<span>...</span></p>
+      <div class="loading-dog">
+        <img src="images/dog-running.gif" alt="" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <span class="loading-dog-fallback" aria-hidden="true">🐕</span>
+      </div>
+      <div class="loading-track" role="progressbar" aria-label="読み込み状況" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span class="loading-progress"></span>
+      </div>
+      <p class="loading-caption">PLEASE WAIT A MOMENT</p>
+    </div>
+  </div>
+
+  <div class="site-wrap">
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="トップへ">
+        <span class="brand-mark" aria-hidden="true">🐶</span>
+        <span class="brand-name">KOTOBA</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="メニューを開く" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="global-nav" aria-label="メインナビゲーション">
+        <a href="#profile">PROFILE</a>
+        <a href="#news">NEWS</a>
+        <a href="#gallery">GALLERY</a>
+        <a href="#links">LINK</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-deco deco-one">✧</div>
+        <div class="hero-deco deco-two">♡</div>
+        <div class="hero-copy">
+          <p class="eyebrow">WELCOME TO MY PAGE!</p>
+          <h1>KOTOBA<br><span>OFFICIAL WEBSITE</span></h1>
+          <a class="pill-button" href="#profile">ABOUT ME <span>→</span></a>
+        </div>
+        <div class="hero-visual">
+          <!-- images/main.png を置くと立ち絵が表示されます -->
+          <img src="images/main.png" alt="メイン立ち絵" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+          <div class="image-placeholder hero-placeholder"><span>MAIN<br>ILLUSTRATION</span></div>
+          <span class="visual-sparkle sparkle-a">✦</span>
+          <span class="visual-sparkle sparkle-b">✧</span>
+        </div>
+        <div class="hero-bottom"></div>
+      </section>
+
+      <section class="section profile-section" id="profile">
+        <div class="section-heading">
+          <span class="section-kicker"></span>
+          <h2>PROFILE<span class="heading-flower" aria-hidden="true">🐾</span></h2>
+          <p>わたしについて</p>
+        </div>
+        <div class="profile-card">
+          <div class="profile-image">
+            <!-- images/profile.png を置くとプロフィール画像が表示されます -->
+            <img src="images/profile.png" alt="プロフィール画像" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+            <div class="image-placeholder"><span>PROFILE<br>IMAGE</span></div>
+          </div>
+          <div class="profile-info">
+            <h3>ことば＠Live2Dモデラー系Vtuber<span>KOTOBA</span></h3>
+            <p class="profile-description">ここに自己紹介を記載します。</p>
+            <dl class="profile-data">
+              <div><dt>誕生日</dt><dd>00月00日</dd></div>
+              <div><dt>好きなもの</dt><dd>ゲーム、おしゃべり、甘いもの</dd></div>
+              <div><dt>活動内容</dt><dd>ゲーム配信・雑談 など</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="section news-section" id="news">
+        <div class="section-heading">
+          <h2>NEWS<span class="heading-flower" aria-hidden="true">🐾</span></h2>
+          <p>お知らせ</p>
+        </div>
+        <div class="news-list">
+          <!-- お知らせを増やす場合は news-item を複製してください -->
+          <article class="news-item">
+            <time datetime="2026-11-27">2026.11.27</time>
+            <span class="news-tag">INFO</span>
+            <p>ホームページを公開しました！</p>
+          </article>
+          <article class="news-item">
+            <time datetime="2026-11-01">2026.11.01</time>
+            <span class="news-tag tag-stream">STREAM</span>
+            <p>配信のお知らせや活動情報をここに掲載します。</p>
+          </article>
+          <article class="news-item">
+            <time datetime="2026-10-15">2026.10.15</time>
+            <span class="news-tag tag-other">OTHER</span>
+            <p>グッズ・イベントなどのお知らせにも使えます。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section gallery-section" id="gallery">
+        <div class="section-heading">
+          <h2>GALLERY<span class="heading-flower" aria-hidden="true">🐾</span></h2>
+          <p>イラストポートフォリオ</p>
+        </div>
+        <p class="section-lead">作成した作品を紹介します。</p>
+        <div class="gallery-grid">
+          <!-- 画像を追加する場合は gallery-card を複製し、画像パスと説明を変更 -->
+          <a class="gallery-card" href="images/gallery/illustration01.png" target="_blank" rel="noopener">
+            <img src="images/gallery/illustration01.png" alt="イラスト1" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+            <div class="image-placeholder">ILLUSTRATION 01</div>
+            <span class="gallery-caption">Illustration 01</span>
+          </a>
+          <a class="gallery-card" href="images/gallery/illustration02.png" target="_blank" rel="noopener">
+            <img src="images/gallery/illustration02.png" alt="イラスト2" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+            <div class="image-placeholder">ILLUSTRATION 02</div>
+            <span class="gallery-caption">Illustration 02</span>
+          </a>
+          <a class="gallery-card" href="images/gallery/illustration03.png" target="_blank" rel="noopener">
+            <img src="images/gallery/illustration03.png" alt="イラスト3" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+            <div class="image-placeholder">ILLUSTRATION 03</div>
+            <span class="gallery-caption">Illustration 03</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section links-section" id="links">
+        <div class="section-heading">
+          <h2>LINK<span class="heading-flower" aria-hidden="true">🐾</span></h2>
+          <p>各種リンク</p>
+        </div>
+        <p class="section-lead">お仕事のご依頼・各種SNS・配信サイトはこちら。</p>
+        <div class="link-grid">
+          <!-- href のURLと表示名を書き換えてください -->
+          <a class="link-card" href="https://x.com/" target="_blank" rel="noopener"><span class="link-icon">𝕏</span><span><b>X</b><small>最新のお知らせ</small></span><i>↗</i></a>
+          <a class="link-card" href="https://www.youtube.com/" target="_blank" rel="noopener"><span class="link-icon">▶</span><span><b>YouTube</b><small>動画・配信アーカイブ</small></span><i>↗</i></a>
+          <a class="link-card" href="https://www.twitch.tv/" target="_blank" rel="noopener"><span class="link-icon">▣</span><span><b>Twitch</b><small>ライブ配信</small></span><i>↗</i></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="footer-top" href="#home">BACK TO TOP ↑</a>
+      <p>© <span id="year"></span> KOTOBA. All Rights Reserved.</p>
+    </footer>
+  </div>
+  <script src="js/script.js"></script>
+</body>
+</html>
