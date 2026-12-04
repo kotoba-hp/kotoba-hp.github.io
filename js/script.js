@@ -1,69 +1,61 @@
 // ==================================================
-// ローディング画面
+// ヘッダー・メニュー・ローディング画面の動作
 // ==================================================
-const loadingScreen = document.querySelector("#loadingScreen");
-const loadingBar = document.querySelector(".loading-progress");
-const loadingTrack = document.querySelector(".loading-track");
 
-let loadingPercent = 0;
-let loadingTimer;
+document.addEventListener('DOMContentLoaded', () => {
+  const header = document.querySelector('.site-header');
+  const menuButton = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('.global-nav');
+  const loadingScreen = document.getElementById('loadingScreen');
+  const progress = document.querySelector('.loading-progress');
+  const progressBar = document.querySelector('.loading-track');
 
-// 実際の読み込み状況を厳密に測るのではなく、バーが少しずつ進む演出です。
-// ページの読み込みが終わるまでは最大90%で待機します。
-if (loadingScreen && loadingBar) {
-  loadingTimer = window.setInterval(() => {
-    if (loadingPercent < 90) {
-      loadingPercent += Math.max(1, Math.floor((90 - loadingPercent) / 12));
-      loadingBar.style.width = `${Math.min(loadingPercent, 90)}%`;
-      loadingTrack?.setAttribute("aria-valuenow", String(loadingPercent));
-    }
-  }, 120);
-
-  const finishLoading = () => {
-    window.clearInterval(loadingTimer);
-    loadingBar.style.width = "100%";
-    loadingTrack?.setAttribute("aria-valuenow", "100");
-
-    // バーが100%になったあと、少しだけ見せてからフェードアウト
-    window.setTimeout(() => {
-      loadingScreen.classList.add("is-hidden");
-    }, 1000);
+  // スクロール量に応じてヘッダーを少し縮める
+  const updateHeader = () => {
+    if (header) header.classList.toggle('is-scrolled', window.scrollY > 30);
   };
+  updateHeader();
+  window.addEventListener('scroll', updateHeader, { passive: true });
 
-  if (document.readyState === "complete") {
-    finishLoading();
-  } else {
-    window.addEventListener("load", finishLoading, { once: true });
+  // スマートフォン用ナビゲーションの開閉
+  if (menuButton && nav) {
+    menuButton.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('is-open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+      menuButton.setAttribute('aria-label', isOpen ? 'メニューを閉じる' : 'メニューを開く');
+    });
+
+    nav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('is-open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', 'メニューを開く');
+      });
+    });
   }
 
-  // loadイベントが発生しない特殊な状況でも画面が残り続けないようにする保険
-  window.setTimeout(finishLoading, 8000);
-}
+  // ローディングバーは演出として徐々に進め、ページ読み込み後に画面を閉じる
+  if (loadingScreen && progress) {
+    let value = 0;
+    const timer = window.setInterval(() => {
+      value = Math.min(value + Math.random() * 13 + 4, 90);
+      progress.style.width = `${value}%`;
+      if (progressBar) progressBar.setAttribute('aria-valuenow', String(Math.round(value)));
+    }, 140);
 
-// ==================================================
-// スマートフォン用ナビゲーション
-// ==================================================
-const menuButton = document.querySelector(".menu-toggle");
-const navigation = document.querySelector(".global-nav");
+    const finishLoading = () => {
+      window.clearInterval(timer);
+      progress.style.width = '100%';
+      if (progressBar) progressBar.setAttribute('aria-valuenow', '100');
+      window.setTimeout(() => loadingScreen.classList.add('is-hidden'), 220);
+    };
 
-if (menuButton && navigation) {
-  menuButton.addEventListener("click", () => {
-    const isOpen = navigation.classList.toggle("is-open");
-    menuButton.setAttribute("aria-expanded", String(isOpen));
-  });
-
-  navigation.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      navigation.classList.remove("is-open");
-      menuButton.setAttribute("aria-expanded", "false");
-    });
-  });
-}
-
-// ==================================================
-// フッターの年を自動更新
-// ==================================================
-const yearElement = document.querySelector("#year");
-if (yearElement) {
-  yearElement.textContent = new Date().getFullYear();
-}
+    if (document.readyState === 'complete') {
+      finishLoading();
+    } else {
+      window.addEventListener('load', finishLoading, { once: true });
+      // loadイベントが遅れた場合でも画面を出し続けないための保険
+      window.setTimeout(finishLoading, 3500);
+    }
+  }
+});
