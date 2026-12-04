@@ -3,12 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="プロフィール・お知らせ・イラスト・各種リンクをまとめた個人ホームページです。">
-  <title>KOTOBA | Official Website</title>
+  <meta name="description" content="Live2Dモデリングなどの制作実績・料金・ご依頼方法をまとめたKotoba Studioのポートフォリオサイトです。">
+  <title>Kotoba Studio | Official Website</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <!-- 初回表示用ローディング画面。犬のGIFは images/dog-running.gif に配置してください。 -->
+  <!-- 初回表示用ローディング画面 -->
   <div class="loading-screen" id="loadingScreen" aria-label="読み込み中">
     <div class="loading-content">
       <p class="loading-title">NOW LOADING<span>...</span></p>
@@ -27,16 +30,17 @@
     <header class="site-header">
       <a class="brand" href="#home" aria-label="トップへ">
         <span class="brand-mark" aria-hidden="true">🐶</span>
-        <span class="brand-name">KOTOBA</span>
+        <span class="brand-name">Kotoba Studio</span>
       </a>
       <button class="menu-toggle" type="button" aria-label="メニューを開く" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
       <nav class="global-nav" aria-label="メインナビゲーション">
+        <a href="#works">WORKS</a>
+        <a href="#price">PRICE</a>
         <a href="#profile">PROFILE</a>
-        <a href="#news">NEWS</a>
-        <a href="#gallery">GALLERY</a>
         <a href="#links">LINK</a>
+        <a class="nav-contact" href="#price">お問い合わせ</a>
       </nav>
     </header>
 
@@ -46,8 +50,8 @@
         <div class="hero-deco deco-two">♡</div>
         <div class="hero-copy">
           <p class="eyebrow">WELCOME TO MY PAGE!</p>
-          <h1>KOTOBA<br><span>OFFICIAL WEBSITE</span></h1>
-          <a class="pill-button" href="#profile">ABOUT ME <span>→</span></a>
+          <h1>Kotoba Studio<br><span>OFFICIAL WEBSITE</span></h1>
+          <a class="pill-button" href="#works">VIEW WORKS <span>→</span></a>
         </div>
         <div class="hero-visual">
           <!-- images/main.png を置くと立ち絵が表示されます -->
@@ -59,6 +63,75 @@
         <div class="hero-bottom"></div>
       </section>
 
+      <!-- WORKS -->
+      <section class="section gallery-section" id="works">
+        <div class="section-heading">
+          <h2>WORKS<span class="heading-flower" aria-hidden="true">🐾</span></h2>
+          <p>制作実績</p>
+        </div>
+        <p class="section-lead">これまでに制作した作品をご紹介します。</p>
+
+        <div class="gallery-grid">
+          <!-- YouTube実績：src内の YOUTUBE_VIDEO_ID を実際の動画IDに変更してください。 -->
+          <article class="gallery-card">
+            <div class="works-media">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/Pw0sVyW6tjA"
+                title="制作実績の紹介動画"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <p class="works-caption">○○さま<small>YouTube動画・作品名など</small></p>
+          </article>
+
+          <!-- GIF実績：GIFファイルを images/works/works01.gif に配置してください。 -->
+          <article class="gallery-card">
+            <div class="works-media">
+              <img src="images/works/works01.gif" alt="制作したGIF作品" loading="lazy">
+            </div>
+            <p class="works-caption">○○さま<small>GIFアニメーション・作品名など</small></p>
+          </article>
+        </div>
+      </section>
+
+      <!-- PRICE：料金画像と2種類の依頼窓口をまとめています。 -->
+      <section class="section price-section" id="price">
+        <div class="section-heading">
+          <h2>PRICE<span class="heading-flower" aria-hidden="true">🐾</span></h2>
+          <p>料金・ご依頼について</p>
+        </div>
+
+        <div class="price-image-wrap">
+          <!-- 料金表画像を images/price.png に配置してください。 -->
+          <img src="images/price.png" alt="料金表" loading="lazy"
+               onerror="this.style.display='none';">
+        </div>
+
+        <div class="section-heading">
+          <h3>ご依頼・お見積もり</h3>
+          <p>ご希望の方法からお問い合わせください。</p>
+        </div>
+
+        <div class="contact-buttons">
+          <!-- YOUR_CONTACT_FORM_URL を実際のお問い合わせフォームURLに変更してください。 -->
+          <a class="contact-button" href="YOUR_CONTACT_FORM_URL" target="_blank" rel="noopener">
+            直接相談・お見積もり
+          </a>
+          <!-- YOUR_SKILL_SITE_URL を実際のスキル販売サイトURLに変更してください。 -->
+          <a class="contact-button" href="YOUR_SKILL_SITE_URL" target="_blank" rel="noopener">
+            スキルサイト経由で依頼する
+          </a>
+        </div>
+        <p class="contact-note">
+          ご相談・お見積もりはお問い合わせフォームから、<br>
+          プラットフォーム上でのお取引をご希望の場合はスキルサイトをご利用ください。
+        </p>
+      </section>
+
+      <!-- PROFILE：内容は元のまま、表示位置のみ後ろへ移動しています。 -->
       <section class="section profile-section" id="profile">
         <div class="section-heading">
           <span class="section-kicker"></span>
@@ -67,79 +140,29 @@
         </div>
         <div class="profile-card">
           <div class="profile-image">
-            <!-- images/profile.png を置くとプロフィール画像が表示されます -->
-            <img src="images/profile.png" alt="プロフィール画像" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+            <!-- images/profile.gif を置くとプロフィール画像が表示されます -->
+            <img src="images/profile.gif" alt="プロフィール画像" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
             <div class="image-placeholder"><span>PROFILE<br>IMAGE</span></div>
           </div>
           <div class="profile-info">
             <h3>ことば＠Live2Dモデラー系Vtuber<span>KOTOBA</span></h3>
-            <p class="profile-description">ここに自己紹介を記載します。</p>
-            <dl class="profile-data">
-              <div><dt>誕生日</dt><dd>00月00日</dd></div>
-              <div><dt>好きなもの</dt><dd>ゲーム、おしゃべり、甘いもの</dd></div>
-              <div><dt>活動内容</dt><dd>ゲーム配信・雑談 など</dd></div>
-            </dl>
+            <p class="profile-description">
+              某大手VTuber事務所卒業クリエイター様に影響を受け、2023年よりLive2Dモデラーとして活動中。<br><br>
+              かわいいミニキャラから綺麗に動く6等身モデルまで、配信初心者の方にも寄り添って制作いたします✨<br>
+              2026年8月にはクリエイターVTuberとしてもデビュー！配信目線での使いやすさも大切にしています。<br><br>
+              ご予算や納期のご相談もお気軽にお問い合わせください🌷
+            </p>
           </div>
         </div>
       </section>
 
-      <section class="section news-section" id="news">
-        <div class="section-heading">
-          <h2>NEWS<span class="heading-flower" aria-hidden="true">🐾</span></h2>
-          <p>お知らせ</p>
-        </div>
-        <div class="news-list">
-          <!-- お知らせを増やす場合は news-item を複製してください -->
-          <article class="news-item">
-            <time datetime="2026-11-27">2026.11.27</time>
-            <span class="news-tag">INFO</span>
-            <p>ホームページを公開しました！</p>
-          </article>
-          <article class="news-item">
-            <time datetime="2026-11-01">2026.11.01</time>
-            <span class="news-tag tag-stream">STREAM</span>
-            <p>配信のお知らせや活動情報をここに掲載します。</p>
-          </article>
-          <article class="news-item">
-            <time datetime="2026-10-15">2026.10.15</time>
-            <span class="news-tag tag-other">OTHER</span>
-            <p>グッズ・イベントなどのお知らせにも使えます。</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="section gallery-section" id="gallery">
-        <div class="section-heading">
-          <h2>GALLERY<span class="heading-flower" aria-hidden="true">🐾</span></h2>
-          <p>イラストポートフォリオ</p>
-        </div>
-        <p class="section-lead">作成した作品を紹介します。</p>
-        <div class="gallery-grid">
-          <!-- 画像を追加する場合は gallery-card を複製し、画像パスと説明を変更 -->
-          <a class="gallery-card" href="images/gallery/illustration01.png" target="_blank" rel="noopener">
-            <img src="images/gallery/illustration01.png" alt="イラスト1" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
-            <div class="image-placeholder">ILLUSTRATION 01</div>
-            <span class="gallery-caption">Illustration 01</span>
-          </a>
-          <a class="gallery-card" href="images/gallery/illustration02.png" target="_blank" rel="noopener">
-            <img src="images/gallery/illustration02.png" alt="イラスト2" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
-            <div class="image-placeholder">ILLUSTRATION 02</div>
-            <span class="gallery-caption">Illustration 02</span>
-          </a>
-          <a class="gallery-card" href="images/gallery/illustration03.png" target="_blank" rel="noopener">
-            <img src="images/gallery/illustration03.png" alt="イラスト3" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
-            <div class="image-placeholder">ILLUSTRATION 03</div>
-            <span class="gallery-caption">Illustration 03</span>
-          </a>
-        </div>
-      </section>
-
+      <!-- LINK：SNS・配信サイトなどの各種リンク。 -->
       <section class="section links-section" id="links">
         <div class="section-heading">
           <h2>LINK<span class="heading-flower" aria-hidden="true">🐾</span></h2>
           <p>各種リンク</p>
         </div>
-        <p class="section-lead">お仕事のご依頼・各種SNS・配信サイトはこちら。</p>
+        <p class="section-lead">SNS・配信サイトはこちら。</p>
         <div class="link-grid">
           <!-- href のURLと表示名を書き換えてください -->
           <a class="link-card" href="https://x.com/" target="_blank" rel="noopener"><span class="link-icon">𝕏</span><span><b>X</b><small>最新のお知らせ</small></span><i>↗</i></a>
