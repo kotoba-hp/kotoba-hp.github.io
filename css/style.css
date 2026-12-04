@@ -40,7 +40,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 90px; }
   pointer-events: none;
 }
 .loading-content {
-  width: min( min(82vw, 360px), 360px );
+  width: min(82vw, 360px);
   text-align: center;
 }
 .loading-title {
@@ -210,6 +210,81 @@ img { display: block; max-width: 100%; }
   background: linear-gradient(135deg, #f2f9fd 0%, #f7fbff 100%);
 }
 
+
+
+/* ==================================================
+   WORKS：Shorts・GIFの掲載エリア
+   PCは3列、タブレットは2列、スマートフォンは1列。
+   作品を追加すると自動で次の行へ折り返します。
+   ================================================== */
+.works-section {
+  max-width: none;
+  padding: 105px 30px;
+  background: linear-gradient(135deg, #f1f8fd 0%, #edf6fc 100%);
+}
+
+.works-section > .section-inner {
+  max-width: var(--content-width);
+  margin: 0 auto;
+}
+
+.works-category {
+  margin-top: 50px;
+}
+
+.works-category-title {
+  margin: 0 0 30px;
+  color: #527b9b;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 35px 25px;
+}
+
+.works-item {
+  min-width: 0;
+  text-align: center;
+}
+
+.works-video {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #e5f0f8;
+  box-shadow: 0 4px 14px rgba(90, 130, 160, .12);
+}
+
+/* Shortsは縦長9:16 */
+.works-video.shorts {
+  aspect-ratio: 9 / 16;
+}
+
+.works-video iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* GIFは元画像の縦横比を維持 */
+.works-video.gif img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.works-client {
+  margin: 12px 0 0;
+  color: #627b90;
+  font-size: .95rem;
+  text-align: center;
+}
+
 /* PROFILE：画像とプロフィール情報を2カラムで表示 */
 .profile-card { display: grid; grid-template-columns: minmax(240px, .8fr) 1.2fr; gap: 55px; align-items: center; padding: 42px; border-radius: 28px; background: white; box-shadow: 0 12px 45px rgba(112,76,100,.06); }
 .profile-image { min-height: 300px; }
@@ -242,9 +317,20 @@ img { display: block; max-width: 100%; }
 .gallery-caption { display: block; padding: 10px 5px 0; text-align: center; font-size: 11px; font-weight: 700; }
 
 .links-section { max-width: none; background: linear-gradient(135deg,#eef7fd,#f0f8fd); }
-.links-section > .section-heading, .links-section > .section-lead, /* LINK：SNSリンクをカード型ボタンで表示 */
-.link-grid { max-width: 900px; margin-left: auto; margin-right: auto; }
-.link-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+.links-section > .section-heading,
+.links-section > .section-lead,
+.link-grid {
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* LINK：SNSリンクをカード型ボタンで表示 */
+.link-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
 .link-card { display: flex; align-items: center; gap: 13px; padding: 18px; border-radius: 16px; background: white; box-shadow: 0 8px 25px rgba(112,76,100,.05); transition: transform .2s; }
 .link-card:hover { transform: translateY(-4px); }
 .link-icon { width: 42px; height: 42px; display: grid; place-items: center; flex: 0 0 42px; border-radius: 50%; background: #edf7fd; color: var(--main-color); font-size: 19px; font-weight: 800; }
@@ -323,6 +409,9 @@ img { display: block; max-width: 100%; }
   .hero::after { width: 300px; height: 300px; right: 50%; transform: translateX(50%); top: 1%; }
   .deco-two { left: 12%; bottom: 34%; }
   .section { padding: 75px 22px; }
+  .works-section { padding: 75px 22px; }
+  .works-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 25px 15px; }
+  .works-category { margin-top: 40px; }
   .section-heading { margin-bottom: 35px; }
   .profile-card { grid-template-columns: 1fr; gap: 25px; padding: 22px; }
   .profile-image img { height: 300px; object-fit: contain; background: #f2f9fe; }
@@ -336,6 +425,13 @@ img { display: block; max-width: 100%; }
   .section-lead { margin-top: -18px; }
   .footer-flower { display: none; }
 }
+@media (max-width: 480px) {
+  .works-grid {
+    grid-template-columns: minmax(0, 315px);
+    justify-content: center;
+  }
+}
+
 @media (max-width: 390px) {
   .gallery-grid { grid-template-columns: 1fr; }
   .profile-data div { grid-template-columns: 90px 1fr; }

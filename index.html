@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,19 +8,23 @@
   <title>Kotoba Studio | Official Website</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
   <!-- 初回表示用ローディング画面 -->
   <div class="loading-screen" id="loadingScreen" aria-label="読み込み中">
     <div class="loading-content">
       <p class="loading-title">NOW LOADING<span>...</span></p>
       <div class="loading-dog">
-        <img src="images/dog-running.gif" alt="" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <img src="images/dog-running.gif" alt=""
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
         <span class="loading-dog-fallback" aria-hidden="true">🐕</span>
       </div>
-      <div class="loading-track" role="progressbar" aria-label="読み込み状況" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="loading-track" role="progressbar" aria-label="読み込み状況" aria-valuemin="0" aria-valuemax="100"
+        aria-valuenow="0">
         <span class="loading-progress"></span>
       </div>
       <p class="loading-caption">PLEASE WAIT A MOMENT</p>
@@ -55,7 +60,8 @@
         </div>
         <div class="hero-visual">
           <!-- images/main.png を置くと立ち絵が表示されます -->
-          <img src="images/main.png" alt="メイン立ち絵" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+          <img src="images/main.png" alt="メイン立ち絵"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
           <div class="image-placeholder hero-placeholder"><span>MAIN<br>ILLUSTRATION</span></div>
           <span class="visual-sparkle sparkle-a">✦</span>
           <span class="visual-sparkle sparkle-b">✧</span>
@@ -63,37 +69,90 @@
         <div class="hero-bottom"></div>
       </section>
 
-      <!-- WORKS -->
-      <section class="section gallery-section" id="works">
-        <div class="section-heading">
-          <h2>WORKS<span class="heading-flower" aria-hidden="true">🐾</span></h2>
-          <p>制作実績</p>
-        </div>
-        <p class="section-lead">これまでに制作した作品をご紹介します。</p>
+      <!-- WORKS：制作実績 -->
+      <section class="works-section" id="works">
+        <div class="section-inner">
 
-        <div class="gallery-grid">
-          <!-- YouTube実績：src内の YOUTUBE_VIDEO_ID を実際の動画IDに変更してください。 -->
-          <article class="gallery-card">
-            <div class="works-media">
-              <iframe
-                src="https://www.youtube-nocookie.com/embed/Pw0sVyW6tjA"
-                title="制作実績の紹介動画"
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen>
-              </iframe>
-            </div>
-            <p class="works-caption">○○さま<small>YouTube動画・作品名など</small></p>
-          </article>
+          <div class="section-heading">
+            <h2>WORKS<span class="heading-flower" aria-hidden="true">🐾</span></h2>
+            <p>これまでに制作した作品をご紹介します。</p>
+          </div>
 
-          <!-- GIF実績：GIFファイルを images/works/works01.gif に配置してください。 -->
-          <article class="gallery-card">
-            <div class="works-media">
-              <img src="images/works/works01.gif" alt="制作したGIF作品" loading="lazy">
+          <!-- YouTube Shorts -->
+          <div class="works-category">
+            <h3 class="works-category-title">YouTube Shorts</h3>
+
+            <div class="works-grid shorts-grid">
+
+              <!-- Shorts 1 -->
+              <article class="works-item">
+                <div class="works-video shorts">
+                  <iframe src="https://www.youtube-nocookie.com/embed/Pw0sVyW6tjA" title="制作実績 Shorts 1" loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                  </iframe>
+                </div>
+                <p class="works-client">6等身サンプル：<br>イラストレーターいちご様</p>
+              </article>
+
+              <!-- Shorts 2 -->
+              <article class="works-item">
+                <div class="works-video shorts">
+                  <iframe src="https://www.youtube-nocookie.com/embed/dBXe0KwgT3k" title="制作実績 Shorts 2" loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                  </iframe>
+                </div>
+                <p class="works-client">ミニキャラサンプル：<br>イラストレーター兼アニメーターまゆでこ様</p>
+              </article>
+
+              <!-- Shorts 3 -->
+              <article class="works-item">
+                <div class="works-video shorts">
+                  <iframe src="https://www.youtube-nocookie.com/embed/yILpCQQxW-Y" title="制作実績 Shorts 3" loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                  </iframe>
+                </div>
+                <p class="works-client">ミニキャラサンプル：<br>イラストレーターにゃんこせんせい様</p>
+              </article>
+
+              <!-- 2段目：Shorts 4 -->
+              <article class="works-item">
+                <div class="works-video shorts">
+                  <iframe src="https://www.youtube-nocookie.com/embed/79_1V6sJuhw" title="制作実績 Shorts 4" loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                  </iframe>
+                </div>
+                <p class="works-client">ミニキャラサンプル：<br>イラストレーター寄生体ぶるすか様</p>
+              </article>
+
             </div>
-            <p class="works-caption">○○さま<small>GIFアニメーション・作品名など</small></p>
-          </article>
+          </div>
+
+          <!-- GIF -->
+          <div class="works-category">
+            <h3 class="works-category-title">GIF Animation</h3>
+
+            <div class="works-grid gif-grid">
+
+              <!-- GIF 1 -->
+              <article class="works-item">
+                <div class="works-video gif">
+                  <img src="images/どやどやこぱちゃん.gif" alt="制作したGIFアニメーション" loading="lazy">
+                </div>
+                <p class="works-client">配信用アイテムサンプル：<br>イラストレーターVtuberこぱ様の記念配信に制作<br>（どやどやこぱちゃん）</p>
+              </article>
+
+              <!-- GIF 2 -->
+              <article class="works-item">
+                <div class="works-video gif">
+                  <img src="images/さすメイちゃん.gif" alt="制作したGIFアニメーション" loading="lazy">
+                </div>
+                <p class="works-client">配信用アイテムサンプル：<br>イラストレーターVtuberはぐれメイ様の記念配信に制作<br>（さすメイちゃん）</p>
+              </article>
+
+            </div>
+          </div>
+
         </div>
       </section>
 
@@ -106,8 +165,7 @@
 
         <div class="price-image-wrap">
           <!-- 料金表画像を images/price.png に配置してください。 -->
-          <img src="images/price.png" alt="料金表" loading="lazy"
-               onerror="this.style.display='none';">
+          <img src="images/price.png" alt="料金表" loading="lazy" onerror="this.style.display='none';">
         </div>
 
         <div class="section-heading">
@@ -141,7 +199,8 @@
         <div class="profile-card">
           <div class="profile-image">
             <!-- images/profile.gif を置くとプロフィール画像が表示されます -->
-            <img src="images/profile.gif" alt="プロフィール画像" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+            <img src="images/profile.gif" alt="プロフィール画像"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
             <div class="image-placeholder"><span>PROFILE<br>IMAGE</span></div>
           </div>
           <div class="profile-info">
@@ -165,9 +224,12 @@
         <p class="section-lead">SNS・配信サイトはこちら。</p>
         <div class="link-grid">
           <!-- href のURLと表示名を書き換えてください -->
-          <a class="link-card" href="https://x.com/" target="_blank" rel="noopener"><span class="link-icon">𝕏</span><span><b>X</b><small>最新のお知らせ</small></span><i>↗</i></a>
-          <a class="link-card" href="https://www.youtube.com/" target="_blank" rel="noopener"><span class="link-icon">▶</span><span><b>YouTube</b><small>動画・配信アーカイブ</small></span><i>↗</i></a>
-          <a class="link-card" href="https://www.twitch.tv/" target="_blank" rel="noopener"><span class="link-icon">▣</span><span><b>Twitch</b><small>ライブ配信</small></span><i>↗</i></a>
+          <a class="link-card" href="https://x.com/" target="_blank" rel="noopener"><span
+              class="link-icon">𝕏</span><span><b>X</b><small>最新のお知らせ</small></span><i>↗</i></a>
+          <a class="link-card" href="https://www.youtube.com/" target="_blank" rel="noopener"><span
+              class="link-icon">▶</span><span><b>YouTube</b><small>動画・配信アーカイブ</small></span><i>↗</i></a>
+          <a class="link-card" href="https://www.twitch.tv/" target="_blank" rel="noopener"><span
+              class="link-icon">▣</span><span><b>Twitch</b><small>ライブ配信</small></span><i>↗</i></a>
         </div>
       </section>
     </main>
@@ -179,4 +241,5 @@
   </div>
   <script src="js/script.js"></script>
 </body>
+
 </html>
