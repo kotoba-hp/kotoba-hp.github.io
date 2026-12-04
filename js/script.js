@@ -59,3 +59,35 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 });
+
+// 画像クリックで拡大表示
+const imageModal = document.getElementById("imageModal");
+const modalImage = document.getElementById("modalImage");
+const modalClose = document.getElementById("imageModalClose");
+
+// 対象画像をクリックしたとき
+document.querySelectorAll(".price-image img, .works-item img").forEach(img => {
+  img.addEventListener("click", () => {
+    modalImage.src = img.src;
+    modalImage.alt = img.alt;
+    imageModal.classList.add("active");
+  });
+});
+
+// 閉じるボタン・背景クリック
+modalClose.addEventListener("click", () => {
+  imageModal.classList.remove("active");
+});
+
+imageModal.addEventListener("click", event => {
+  if (event.target === imageModal) {
+    imageModal.classList.remove("active");
+  }
+});
+
+// Escキーで閉じる
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    imageModal.classList.remove("active");
+  }
+});

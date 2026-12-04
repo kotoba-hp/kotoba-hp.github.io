@@ -163,10 +163,15 @@
           <p>料金・ご依頼について</p>
         </div>
 
-        <div class="price-image-wrap">
+        <div class="price-images">
           <!-- 料金表画像を images/price.png に配置してください。 -->
-          <img src="images/6等身モデル料金表.png" alt="料金表" loading="lazy" onerror="this.style.display='none';">
-          <img src="images/ことばミニキャラ料金表.png" alt="料金表" loading="lazy" onerror="this.style.display='none';">
+          <figure class="price-image">
+            <img src="images/6等身モデル料金表.png"" alt=" 料金表1">
+          </figure>
+
+          <figure class="price-image">
+            <img src="images/ことばミニキャラ料金表.png" alt="料金表2">
+          </figure>
         </div>
 
         <div class="section-heading">
@@ -177,7 +182,7 @@
         <div class="contact-buttons">
           <!-- YOUR_CONTACT_FORM_URL を実際のお問い合わせフォームURLに変更してください。 -->
           <a class="contact-button" href="YOUR_CONTACT_FORM_URL" target="_blank" rel="noopener">
-            直接相談・お見積もり
+            ご相談・お見積もり
           </a>
           <!-- YOUR_SKILL_SITE_URL を実際のスキル販売サイトURLに変更してください。 -->
           <a class="contact-button" href="YOUR_SKILL_SITE_URL" target="_blank" rel="noopener">
@@ -225,12 +230,14 @@
         <p class="section-lead">SNS・配信サイトはこちら。</p>
         <div class="link-grid">
           <!-- href のURLと表示名を書き換えてください -->
-          <a class="link-card" href="https://x.com/" target="_blank" rel="noopener"><span
-              class="link-icon">𝕏</span><span><b>X</b><small>最新のお知らせ</small></span><i>↗</i></a>
-          <a class="link-card" href="https://www.youtube.com/" target="_blank" rel="noopener"><span
+          <a class="link-card" href="https://lit.link/08b2813e-5d7d-42db-81fd-4ff089687034" target="_blank" rel="noopener"><span
+              class="link-icon">🔗</span><span><b>Litlink</b><small>各種リンクのまとめ</small></span><i>↗</i></a>
+          <a class="link-card" href="https://x.com/ibanezaf75bs" target="_blank" rel="noopener"><span
+              class="link-icon">𝕏</span><span><b>X(Live2Dモデラー垢)</b><small>クリエイター活動についてのお知らせ</small></span><i>↗</i></a>
+          <a class="link-card" href="https://x.com/ibanezaf75bs" target="_blank" rel="noopener"><span
+              class="link-icon">𝕏</span><span><b>X(Vtuber垢)</b><small>Vtuber活動についてのお知らせ</small></span><i>↗</i></a>
+          <a class="link-card" href="https://www.youtube.com/@ことばLive2DRigger" target="_blank" rel="noopener"><span
               class="link-icon">▶</span><span><b>YouTube</b><small>動画・配信アーカイブ</small></span><i>↗</i></a>
-          <a class="link-card" href="https://www.twitch.tv/" target="_blank" rel="noopener"><span
-              class="link-icon">▣</span><span><b>Twitch</b><small>ライブ配信</small></span><i>↗</i></a>
         </div>
       </section>
     </main>
@@ -239,6 +246,13 @@
       <a class="footer-top" href="#home">BACK TO TOP ↑</a>
       <p>© <span id="year"></span> KOTOBA. All Rights Reserved.</p>
     </footer>
+  </div>
+  <!-- 画像拡大表示用 -->
+  <div class="image-modal" id="imageModal">
+    <button class="image-modal-close" id="imageModalClose" aria-label="閉じる">
+      ×
+    </button>
+    <img id="modalImage" src="" alt="">
   </div>
   <script src="js/script.js"></script>
 </body>
