@@ -1,7 +1,7 @@
 /* ==================================================
-   カスタマイズ設定：まずはここを書き換えてください
+   ベース設定
    ================================================== */
-/* サイト全体の基本設定。色を変えたいときは、まずこの部分を編集してください。 */
+/* サイト全体の基本設定。 */
 :root {
   --main-color: #9bc9e8;
   /* メインカラー：ボタン・見出し・強調部分 */
@@ -83,10 +83,25 @@ html {
   justify-content: center;
 }
 
+/* ローディング中の犬を上下にバウンドさせる */
 .loading-dog img {
   max-width: 130px;
   max-height: 76px;
   object-fit: contain;
+
+  animation: loadingImageBounce 0.7s ease-in-out infinite !important;
+}
+
+@keyframes loadingImageBounce {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
 }
 
 .loading-dog-fallback {
@@ -177,8 +192,10 @@ img {
 }
 
 .brand-mark {
-  color: var(--main-color);
-  font-size: 27px;
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  display: block;
 }
 
 .brand-name {
@@ -227,15 +244,16 @@ img {
   display: none;
 }
 
-/* メインビジュアル：左にキャッチコピー、右に立ち絵を配置 */
+/* メインビジュアル：左右に立ち絵、中央にキャッチコピー */
 .hero {
   min-height: 650px;
   max-width: 1440px;
   margin: auto;
-  padding: 75px 9% 100px;
+  padding: 75px 5% 100px;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 1.2fr) minmax(0, 1fr);
   align-items: center;
+  gap: 20px;
   position: relative;
   isolation: isolate;
   background:
@@ -864,6 +882,94 @@ img {
 }
 
 /* タブレット・スマートフォン向けのレイアウト調整 */
+/* ==================================================
+   PRICE：料金画像
+   PCでは2枚横並び、スマートフォンでは縦並び
+   ================================================== */
+
+.price-images {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 25px;
+  max-width: 900px;
+  margin: 0 auto 35px;
+}
+
+.price-image {
+  margin: 0;
+  min-width: 0;
+}
+
+.price-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(90, 130, 160, .10);
+}
+
+/* スマートフォンでは縦並び */
+.price-image img,
+.works-item img {
+  cursor: zoom-in;
+}
+
+.image-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.85);
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+}
+
+.image-modal.active {
+  display: flex;
+}
+
+.image-modal img {
+  max-width: 100%;
+  max-height: 90vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.image-modal-close {
+  position: absolute;
+  top: 15px;
+  right: 25px;
+  border: none;
+  background: none;
+  color: white;
+  font-size: 42px;
+  cursor: pointer;
+}
+
+/* スマホでは1段2項目 */
+/* ご依頼窓口の案内文 */
+.contact-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.contact-lead {
+  text-align: center;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.contact-item .contact-button {
+  width: 100%;
+  text-align: center;
+}
+
 @media (max-width: 760px) {
   .site-header {
     height: 66px;
@@ -925,19 +1031,21 @@ img {
 
   .hero {
     min-height: 0;
-    padding: 65px 25px 85px;
-    grid-template-columns: 1fr;
+    padding: 65px 15px 85px;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
     text-align: center;
   }
 
   .hero-copy {
-    order: 1;
+    grid-column: 1 / -1;
+    grid-row: 1;
   }
 
   .hero-visual {
-    order: 0;
-    min-height: 290px;
-    margin-bottom: 25px;
+    min-height: 250px;
+    grid-row: 2;
+    margin-bottom: 0;
   }
 
   .hero-visual>img {
@@ -1057,34 +1165,6 @@ img {
   }
 }
 
-/* ==================================================
-   PRICE：料金画像
-   PCでは2枚横並び、スマートフォンでは縦並び
-   ================================================== */
-
-.price-images {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: 25px;
-  max-width: 900px;
-  margin: 0 auto 35px;
-}
-
-.price-image {
-  margin: 0;
-  min-width: 0;
-}
-
-.price-image img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 14px;
-  box-shadow: 0 6px 20px rgba(90, 130, 160, .10);
-}
-
-/* スマートフォンでは縦並び */
 @media (max-width: 600px) {
   .price-images {
     grid-template-columns: 1fr;
@@ -1093,47 +1173,6 @@ img {
 }
 
 /* 画像拡大表示 */
-.price-image img,
-.works-item img {
-  cursor: zoom-in;
-}
-
-.image-modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: rgba(0, 0, 0, 0.85);
-  justify-content: center;
-  align-items: center;
-  padding: 30px;
-}
-
-.image-modal.active {
-  display: flex;
-}
-
-.image-modal img {
-  max-width: 100%;
-  max-height: 90vh;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  border-radius: 8px;
-}
-
-.image-modal-close {
-  position: absolute;
-  top: 15px;
-  right: 25px;
-  border: none;
-  background: none;
-  color: white;
-  font-size: 42px;
-  cursor: pointer;
-}
-
-/* スマホでは1段2項目 */
 @media (max-width: 600px) {
   .link-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1151,4 +1190,16 @@ img {
   .link-grid {
     grid-template-columns: 1fr;
   }
+}
+
+@media (max-width: 600px) {
+  .contact-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .contact-item {
+    width: 100%;
+  }
+
 }

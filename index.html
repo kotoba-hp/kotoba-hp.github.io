@@ -19,7 +19,7 @@
     <div class="loading-content">
       <p class="loading-title">NOW LOADING<span>...</span></p>
       <div class="loading-dog">
-        <img src="images/dog-running.gif" alt=""
+        <img src="images/立ち絵①.png" alt=""
           onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
         <span class="loading-dog-fallback" aria-hidden="true">🐕</span>
       </div>
@@ -34,7 +34,7 @@
   <div class="site-wrap">
     <header class="site-header">
       <a class="brand" href="#home" aria-label="トップへ">
-        <span class="brand-mark" aria-hidden="true">🐶</span>
+        <img src="images/立ち絵②.png" alt="" class="brand-mark">
         <span class="brand-name">Kotoba Studio</span>
       </a>
       <button class="menu-toggle" type="button" aria-label="メニューを開く" aria-expanded="false">
@@ -45,9 +45,7 @@
         <a href="#price">PRICE</a>
         <a href="#profile">PROFILE</a>
         <a href="#links">LINK</a>
-        <a class="nav-contact"
-          href="https://docs.google.com/forms/d/e/1FAIpQLSe74JuIDmEv5ahM598ZYmjxFNt6qesJQWq4xW1_UrzmHFJ0Ag/viewform"
-          target="_blank" rel="noopener">お問い合わせ</a>
+        <a class="nav-contact" href="#contact">お問い合わせ</a>
       </nav>
     </header>
 
@@ -55,19 +53,32 @@
       <section class="hero" id="home">
         <div class="hero-deco deco-one">✧</div>
         <div class="hero-deco deco-two">♡</div>
+
+        <!-- 左側の立ち絵 -->
+        <div class="hero-visual hero-visual-left">
+          <img src="images/立ち絵②.png" alt="左側の立ち絵"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+          <div class="image-placeholder hero-placeholder">
+            <span>ILLUSTRATION</span>
+          </div>
+        </div>
+
+        <!-- 中央のテキスト -->
         <div class="hero-copy">
           <p class="eyebrow">WELCOME TO MY PAGE!</p>
           <h1>Kotoba Studio<br><span>OFFICIAL WEBSITE</span></h1>
           <a class="pill-button" href="#works">VIEW WORKS <span>→</span></a>
         </div>
-        <div class="hero-visual">
-          <!-- images/main.png を置くと立ち絵が表示されます -->
-          <img src="images/main.png" alt="メイン立ち絵"
+
+        <!-- 右側の立ち絵 -->
+        <div class="hero-visual hero-visual-right">
+          <img src="images/立ち絵③.png" alt="右側の立ち絵"
             onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
-          <div class="image-placeholder hero-placeholder"><span>MAIN<br>ILLUSTRATION</span></div>
-          <span class="visual-sparkle sparkle-a">✦</span>
-          <span class="visual-sparkle sparkle-b">✧</span>
+          <div class="image-placeholder hero-placeholder">
+            <span>ILLUSTRATION</span>
+          </div>
         </div>
+
         <div class="hero-bottom"></div>
       </section>
 
@@ -80,9 +91,9 @@
             <p>これまでに制作した作品をご紹介します。</p>
           </div>
 
-          <!-- YouTube Shorts -->
+          <!-- Vtuberモデル制作実績 -->
           <div class="works-category">
-            <h3 class="works-category-title">YouTube Shorts</h3>
+            <h3 class="works-category-title">Vtuberモデル制作実績</h3>
 
             <div class="works-grid shorts-grid">
 
@@ -94,7 +105,7 @@
                     referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
                   </iframe>
                 </div>
-                <p class="works-client">6等身サンプル：<br>イラストレーターいちご様</p>
+                <p class="works-client">6等身モデルサンプル：<br>イラストレーターいちご様</p>
               </article>
 
               <!-- Shorts 2 -->
@@ -104,17 +115,17 @@
                     referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
                   </iframe>
                 </div>
-                <p class="works-client">ミニキャラサンプル：<br>イラストレーター兼アニメーターまゆでこ様</p>
+                <p class="works-client">ミニキャラモデルサンプル：<br>イラストレーター兼アニメーターまゆでこ様</p>
               </article>
 
               <!-- Shorts 3 -->
               <article class="works-item">
                 <div class="works-video shorts">
-                  <iframe src="https://www.youtube-nocookie.com/embed/yILpCQQxW-Y" title="制作実績 Shorts 3" loading="lazy"
+                  <iframe src="https://www.youtube-nocookie.com/embed/VVC38YMhun0" title="制作実績 Shorts 3" loading="lazy"
                     referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
                   </iframe>
                 </div>
-                <p class="works-client">ミニキャラサンプル：<br>イラストレーターにゃんこせんせい様</p>
+                <p class="works-client">ミニキャラモデルサンプル：<br>イラストレーターにゃんこせんせい様</p>
               </article>
 
               <!-- 2段目：Shorts 4 -->
@@ -124,7 +135,7 @@
                     referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
                   </iframe>
                 </div>
-                <p class="works-client">ミニキャラサンプル：<br>イラストレーター寄生体ぶるすか様</p>
+                <p class="works-client">ミニキャラモデルサンプル：<br>イラストレーター寄生体ぶるすか様</p>
               </article>
 
             </div>
@@ -132,7 +143,7 @@
 
           <!-- GIF -->
           <div class="works-category">
-            <h3 class="works-category-title">GIF Animation</h3>
+            <h3 class="works-category-title">Live2Dぬいぐるみ</h3>
 
             <div class="works-grid gif-grid">
 
@@ -141,7 +152,7 @@
                 <div class="works-video gif">
                   <img src="images/どやどやこぱちゃん.gif" alt="制作したGIFアニメーション" loading="lazy">
                 </div>
-                <p class="works-client">配信用アイテムサンプル：<br>イラストレーターVtuberこぱ様の記念配信に制作<br>（どやどやこぱちゃん）</p>
+                <p class="works-client">Live2Dぬいぐるみサンプル：<br>個人勢Vtuberこぱ様</p>
               </article>
 
               <!-- GIF 2 -->
@@ -149,7 +160,15 @@
                 <div class="works-video gif">
                   <img src="images/さすメイちゃん.gif" alt="制作したGIFアニメーション" loading="lazy">
                 </div>
-                <p class="works-client">配信用アイテムサンプル：<br>イラストレーターVtuberはぐれメイ様の記念配信に制作<br>（さすメイちゃん）</p>
+                <p class="works-client">Live2Dぬいぐるみサンプル：<br>個人勢Vtuberはぐれメイ様</p>
+              </article>
+
+              <!-- GIF 3 -->
+              <article class="works-item">
+                <div class="works-video gif">
+                  <img src="images/うとうとベルちゃん.gif" alt="制作したGIFアニメーション" loading="lazy">
+                </div>
+                <p class="works-client">Live2Dぬいぐるみサンプル：<br>個人勢Vtuber銀華 鈴様</p>
               </article>
 
             </div>
@@ -174,29 +193,32 @@
           <figure class="price-image">
             <img src="images/ことばミニキャラ料金表.png" alt="料金表2">
           </figure>
+
+          <figure class="price-image">
+            <img src="images/Live2Dぬいぐるみ.png" alt="料金表3">
+          </figure>
         </div>
 
-        <div class="section-heading">
-          <h3>ご依頼・お見積もり</h3>
-          <p>ご希望の方法からお問い合わせください。</p>
+        <div class="section-heading" id="contact">
+          <h3>ご依頼・ご相談窓口</h3>
+          <p>制作内容に合わせて、以下の窓口よりお気軽にお問い合わせください。</p>
         </div>
 
         <div class="contact-buttons">
-          <!-- YOUR_CONTACT_FORM_URL を実際のお問い合わせフォームURLに変更してください。 -->
-          <a class="contact-button"
-            href="https://docs.google.com/forms/d/e/1FAIpQLSe74JuIDmEv5ahM598ZYmjxFNt6qesJQWq4xW1_UrzmHFJ0Ag/viewform"
-            target="_blank" rel="noopener">
-            ご相談・お見積もり
-          </a>
-          <!-- YOUR_SKILL_SITE_URL を実際のスキル販売サイトURLに変更してください。 -->
-          <a class="contact-button" href="YOUR_SKILL_SITE_URL" target="_blank" rel="noopener">
-            スキルサイト経由で依頼する
-          </a>
+          <div class="contact-item">
+            <p class="contact-lead">VTuberモデル制作</p>
+            <a class="contact-button" href="https://nizima.com" target="_blank" rel="noopener">
+              nizima（外部サイト）
+            </a>
+          </div>
+
+          <div class="contact-item">
+            <p class="contact-lead">Live2Dぬいぐるみ・アニメーションスタンプ</p>
+            <a class="contact-button" href="https://skima.jp" target="_blank" rel="noopener">
+              SKIMA（外部サイト）
+            </a>
+          </div>
         </div>
-        <p class="contact-note">
-          ご相談・お見積もりはお問い合わせフォームから、<br>
-          プラットフォーム上でのお取引をご希望の場合はスキルサイトをご利用ください。
-        </p>
       </section>
 
       <!-- PROFILE：内容は元のまま、表示位置のみ後ろへ移動しています。 -->
