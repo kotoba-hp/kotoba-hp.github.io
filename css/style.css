@@ -476,7 +476,7 @@ img {
    セクションごとの背景色
    セクション全体に背景を敷き、内容の幅だけ中央に揃えます。
    ================================================== */
-.gallery-section {
+.profile-section {
   max-width: none;
   padding-left: max(30px, calc((100vw - var(--content-width)) / 2));
   padding-right: max(30px, calc((100vw - var(--content-width)) / 2));
@@ -487,13 +487,7 @@ img {
   max-width: none;
   padding-left: max(30px, calc((100vw - var(--content-width)) / 2));
   padding-right: max(30px, calc((100vw - var(--content-width)) / 2));
-  background: #fbfdff;
-}
 
-.profile-section {
-  max-width: none;
-  padding-left: max(30px, calc((100vw - var(--content-width)) / 2));
-  padding-right: max(30px, calc((100vw - var(--content-width)) / 2));
   background: linear-gradient(135deg, #f2f9fd 0%, #f7fbff 100%);
 }
 
@@ -507,7 +501,7 @@ img {
 .works-section {
   max-width: none;
   padding: 105px 30px;
-  background: linear-gradient(135deg, #f1f8fd 0%, #edf6fc 100%);
+  background: #fbfdff;
 }
 
 .works-section>.section-inner {
@@ -963,6 +957,12 @@ img {
   text-align: center;
   font-weight: bold;
   margin-bottom: 12px;
+}
+
+.contact-lead-sub {
+  text-align: center;
+  color: var(--muted-color);
+  font-size: 11px;
 }
 
 .contact-item .contact-button {
